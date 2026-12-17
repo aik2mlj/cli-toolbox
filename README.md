@@ -26,6 +26,16 @@ brew link ffmpeg-full imagemagick-full -f --overwrite
 # for Arch Linux
 paru -S --needed fish bat btop difftastic dust eza fd 7zip fzf lazygit mcat-bin fresh-editor-bin ripgrep starship yazi zoxide ffmpeg jq poppler resvg imagemagick mediainfo
 
+# for Fedora
+sudo dnf copr enable -y atim/starship
+sudo dnf copr enable -y lihaohong/yazi
+sudo dnf install -y fish bat btop difftastic du-dust eza fd-find 7zip fzf lazygit ripgrep starship yazi zoxide ffmpeg-free jq poppler-utils ImageMagick mediainfo
+# for tools that are not included by the package repo, use `gah` to install it user-wide
+./install.sh --gah
+gah install Skardyy/mcat
+gah install sinelaw/fresh
+gah install linebender/resvg
+
 # apply the configs
 ./install.sh --config-only                        # install essential configs only
 ./install.sh --config-only --overwrite            # install essential configs, overwrite existing
